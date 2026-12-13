@@ -34,14 +34,6 @@ Objetos: **florero**, **peón** y **vaso**.
 4. **Triangulación:** cada cuadrado entre dos anillos se divide en dos triángulos.
 5. **Dibujo:** WebGL dibuja los triángulos con iluminación difusa.
 
-## Cambios respecto a la versión anterior
-
-- Nuevo **panel de control** (`index.html`) para abrir los tres objetos.
-- El florero (antes `index.html`) ahora es `florero.html` y tiene los mismos controles que el peón y el vaso.
-- `copa.html` pasó a llamarse `vaso.html`.
-- Barra de navegación en cada página para volver al panel o pasar a otro objeto.
-- Se corrigió la iluminación: las normales quedaban hacia adentro y los objetos se veían oscuros.
-
 ## Subir a GitHub
 
 ```bash
