@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel de control - Curvas y superficies</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font: 16px Arial, sans-serif;
+            background: #eef2f6;
+            color: #243447;
+            margin: 24px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            margin-top: 0;
+            color: #5b6b7c;
+        }
+
+        /* Tarjetas de los objetos */
+        .tarjetas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 24px 0;
+        }
+
+        .tarjeta {
+            background: white;
+            width: 240px;
+            padding: 16px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            box-shadow: 0 2px 12px #0001;
+            text-align: center;
+        }
+
+        .tarjeta.activa {
+            border-color: #2563eb;
+        }
+
+        .tarjeta svg {
+            width: 90px;
+            height: 120px;
+            background: #f8fafc;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+        }
+
+        .tarjeta h2 {
+            margin: 10px 0 4px;
+        }
+
+        .tarjeta p {
+            font-size: 14px;
+            color: #5b6b7c;
+            min-height: 54px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        button, .boton {
+            padding: 7px 12px;
+            font: 14px Arial, sans-serif;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 1px solid #2563eb;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .boton {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .boton:hover {
+            background: #eff4ff;
+        }
+
+        /* Visor donde se carga la página del objeto */
+        .visor {
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #0001;
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 860px;
+            border: 0;
+            border-radius: 8px;
+            background: #eef2f6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Curvas y superficies de revolución</h1>
+    <p class="subtitulo">Panel de control: elige un objeto para cargarlo en el visor</p>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta activa" data-pagina="florero.html">
+            <!-- Perfil del florero y su reflejo respecto al eje -->
+            <svg viewBox="-28 48 150 175">
+                <line x1="47.1" y1="50" x2="47.1" y2="220" stroke="#d44" stroke-dasharray="4 3"/>
+                <path d="m 82.364277 55.491186 c 0 0 -11.669024 14.451129 -11.517039 23.034077 0.572375 32.323357 43.612332 49.004387 46.417152 85.156287 1.90956 24.61274 -32.457106 50.95417 -32.457106 50.95417 l -37.692126 -0.698"
+                      fill="none" stroke="#2563eb" stroke-width="2.5"/>
+                <path transform="translate(94.2 0) scale(-1 1)"
+                      d="m 82.364277 55.491186 c 0 0 -11.669024 14.451129 -11.517039 23.034077 0.572375 32.323357 43.612332 49.004387 46.417152 85.156287 1.90956 24.61274 -32.457106 50.95417 -32.457106 50.95417 l -37.692126 -0.698"
+                      fill="none" stroke="#93b4f5" stroke-width="2.5"/>
+            </svg>
+            <h2>Florero</h2>
+            <p>Cuerpo abombado, cuello estrecho y boca abierta.</p>
+            <div class="botones">
+                <button type="button">Ver aquí</button>
+                <a class="boton" href="florero.html" target="_blank">Abrir página</a>
+            </div>
+        </div>
+
+        <div class="tarjeta" data-pagina="peon.html">
+            <svg viewBox="14 18 132 208">
+                <line x1="80" y1="20" x2="80" y2="224" stroke="#d44" stroke-dasharray="4 3"/>
+                <path d="M 80 220 L 133 220 Q 140 220 140 213 L 140 207 Q 140 200 130 198 L 119 195 Q 124 188 118 183 Q 104 176 100 151 L 96 120 Q 96 110 109 106 Q 116 103 116 96 Q 116 90 105 88 L 95 88 C 120 72 115 40 96 30 C 86 24 80 24 80 24"
+                      fill="none" stroke="#b8873f" stroke-width="2.5"/>
+                <path transform="translate(160 0) scale(-1 1)"
+                      d="M 80 220 L 133 220 Q 140 220 140 213 L 140 207 Q 140 200 130 198 L 119 195 Q 124 188 118 183 Q 104 176 100 151 L 96 120 Q 96 110 109 106 Q 116 103 116 96 Q 116 90 105 88 L 95 88 C 120 72 115 40 96 30 C 86 24 80 24 80 24"
+                      fill="none" stroke="#dcc39d" stroke-width="2.5"/>
+            </svg>
+            <h2>Peón</h2>
+            <p>Pieza de ajedrez con base, cuerpo y cabeza redonda.</p>
+            <div class="botones">
+                <button type="button">Ver aquí</button>
+                <a class="boton" href="peon.html" target="_blank">Abrir página</a>
+            </div>
+        </div>
+
+        <div class="tarjeta" data-pagina="vaso.html">
+            <svg viewBox="10 20 140 206">
+                <line x1="80" y1="22" x2="80" y2="224" stroke="#d44" stroke-dasharray="4 3"/>
+                <path d="M 80 220 L 137 220 Q 140 220 140 216 Q 140 210 130 208 L 98 203 Q 86 200 86 185 L 86 125 Q 86 114 98 109 C 130 96 143 64 145 30 Q 145 27 142 27 Q 139 27 139 30 C 136 65 124 91 98 101 Q 88 105 80 105"
+                      fill="none" stroke="#2479b5" stroke-width="2.5"/>
+                <path transform="translate(160 0) scale(-1 1)"
+                      d="M 80 220 L 137 220 Q 140 220 140 216 Q 140 210 130 208 L 98 203 Q 86 200 86 185 L 86 125 Q 86 114 98 109 C 130 96 143 64 145 30 Q 145 27 142 27 Q 139 27 139 30 C 136 65 124 91 98 101 Q 88 105 80 105"
+                      fill="none" stroke="#9cc4e0" stroke-width="2.5"/>
+            </svg>
+            <h2>Vaso</h2>
+            <p>Vaso de pie con base, tallo y copa con grosor de pared.</p>
+            <div class="botones">
+                <button type="button">Ver aquí</button>
+                <a class="boton" href="vaso.html" target="_blank">Abrir página</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="visor">
+        <iframe id="visor" src="florero.html" title="Objeto seleccionado"></iframe>
+    </div>
+
+    <script>
+        const visor = document.getElementById("visor");
+        const tarjetas = document.querySelectorAll(".tarjeta");
+
+        // Al pulsar "Ver aquí" se carga la página del objeto dentro del visor
+        for (const tarjeta of tarjetas) {
+
+            const boton = tarjeta.querySelector("button");
+
+            boton.addEventListener("click", () => {
+
+                visor.src = tarjeta.dataset.pagina;
+
+                for (const t of tarjetas) {
+                    t.classList.remove("activa");
+                }
+                tarjeta.classList.add("activa");
+            });
+        }
+    </script>
+
+</body>
+</html>
